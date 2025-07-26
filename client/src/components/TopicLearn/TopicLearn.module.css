@@ -1,0 +1,10 @@
+.div {
+    border: solid;
+    height: 70vh;
+    width: 60vw;
+}
+
+.div > div {
+    margin: auto;
+    width: fit-content;
+}
