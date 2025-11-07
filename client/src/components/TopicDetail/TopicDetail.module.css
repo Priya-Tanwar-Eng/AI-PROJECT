@@ -1,9 +1,10 @@
 .container {
     border: solid;
-    height: 70vh;
+    height: 80vh;
     width: 60vw;
     margin: auto;
     border: solid;
+    /* padding: 20px; */
 }
 
 

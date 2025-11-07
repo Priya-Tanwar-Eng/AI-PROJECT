@@ -1,7 +1,8 @@
 const express = require('express');
 const app = express();
+require('dotenv').config();
 const GoogleGenAI = require("@google/genai").GoogleGenAI;
-const ai = new GoogleGenAI({apiKey: "AIzaSyCU1UF-s6Hgl49gpcDzsFSZfurFlKDYlz4"});
+const ai = new GoogleGenAI({apiKey: process.env.API});
 const cors = require("cors")
 
 

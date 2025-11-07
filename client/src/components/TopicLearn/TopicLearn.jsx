@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import styles from './TopicLearn.module.css';
 
-const TopicLearn = ({ setTopicLearnVisible, setLoading, topic, setTopic }) => {
+const TopicLearn = ({ setTopicLearnVisible, setLoading, setTopic, setTopicArr}) => {
     const [value, setValue] = useState("");
 
     const handlechange = (e) => {
@@ -9,10 +9,23 @@ const TopicLearn = ({ setTopicLearnVisible, setLoading, topic, setTopic }) => {
     }
 
     const handleClick = () => {
-        setTopicLearnVisible(false);
-        setLoading(true);
-        setTopic(value);
-        setValue("");
+        if(value.trim()!== ""){
+            setLoading(true);
+            (
+                async()=>{
+                    const response = await fetch(`http://localhost:3001/topic/${value}`)
+                    const data = await response.json();
+                    console.log(data)
+                    setTopicArr(data)
+                    setTopicLearnVisible(false);
+                    setTopic(value);
+                    setValue("");
+                    setLoading(false)
+                }
+            )()
+        }
+        
+       
     }
     return (
         <div className={styles.div}>
